@@ -38,6 +38,42 @@ activities = {
       "schedule": "Segundas, quartas e sextas, 14h - 15h",
       "max_participants": 30,
       "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+   },
+   "Time de Futebol": {
+      "description": "Treinos e partidas amistosas para estudantes de todos os níveis",
+      "schedule": "Terças e quintas, 16h - 18h",
+      "max_participants": 22,
+      "participants": ["alex@mergington.edu", "maria@mergington.edu"]
+   },
+   "Clube de Corrida": {
+      "description": "Corridas em grupo para melhorar o condicionamento e a saúde",
+      "schedule": "Sábados, 9h - 10h30",
+      "max_participants": 25,
+      "participants": ["linda@mergington.edu", "bruno@mergington.edu"]
+   },
+   "Oficina de Teatro": {
+      "description": "Técnicas de atuação, improvisação e produção de pequenas peças",
+      "schedule": "Quartas, 17h - 18h30",
+      "max_participants": 18,
+      "participants": ["nina@mergington.edu", "carlos@mergington.edu"]
+   },
+   "Clube de Pintura": {
+      "description": "Exploração de técnicas artísticas com tinta, aquarela e desenho",
+      "schedule": "Sextas, 16h - 17h30",
+      "max_participants": 15,
+      "participants": ["ana@mergington.edu", "victor@mergington.edu"]
+   },
+   "Clube de Ciências": {
+      "description": "Experimentos práticos e discussões sobre descobertas científicas",
+      "schedule": "Segundas, 17h - 18h30",
+      "max_participants": 20,
+      "participants": ["sara@mergington.edu", "juan@mergington.edu"]
+   },
+   "Clube de Robótica": {
+      "description": "Projetos com robôs e programação de sistemas autônomos",
+      "schedule": "Quintas, 17h - 18h30",
+      "max_participants": 16,
+      "participants": ["lucas@mergington.edu", "carla@mergington.edu"]
    }
 }
 
@@ -59,8 +95,12 @@ def signup_for_activity(activity_name: str, email: str):
     if activity_name not in activities:
         raise HTTPException(status_code=404, detail="Atividade não encontrada")
 
-    # Get the specificy activity
+    # Get the specific activity
     activity = activities[activity_name]
+
+    # Prevent duplicate sign-ups
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Estudante já está inscrito nesta atividade")
 
     # Add student
     activity["participants"].append(email)
